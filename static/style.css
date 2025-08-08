@@ -1,0 +1,220 @@
+/* General body and layout styling */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: url("bull.png") no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+.container {
+  background: rgba(85, 182, 117, 0.95);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 480px;
+}
+
+.app-title {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+.analysis-form {
+  margin-top: 1.5rem;
+}
+
+/* Form elements styling */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #2c3e50;
+  font-size: 0.95rem;
+}
+
+.form-control {
+  padding: 0.75rem;
+  width: 100%;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: white;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+/* Button styling */
+.submit-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  width: 100%;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover {
+  background-color: #0069d9;
+}
+
+/* Results styling */
+.result-card {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.result-title {
+  color: #2c3e50;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.result-label {
+  font-weight: 500;
+  color: #555;
+}
+
+.result-value {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Recommendation colors */
+.buy { color: #28a745; }
+.sell { color: #dc3545; }
+.hold { color: #ffc107; }
+
+.result-buy {
+  border-left: 4px solid #28a745;
+}
+
+.result-sell {
+  border-left: 4px solid #dc3545;
+}
+
+.result-hold {
+  border-left: 4px solid #ffc107;
+}
+
+/* Error message */
+.error-message {
+  color: #dc3545;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  background-color: #f8d7da;
+  text-align: center;
+}
+
+/* Custom ticker div */
+#customTickerDiv { 
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.suggestions-list {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  list-style: none;
+  margin-top: 0;
+  padding: 0;
+  z-index: 1000;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+}
+.mic-group {
+  position: relative;
+}
+
+.mic-input-wrapper {
+  position: relative;
+}
+
+.mic-input-wrapper input[type="text"] {
+  width: 100%;
+  padding-right: 2.5rem;
+  padding-left: 1rem;
+  height: 45px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.mic-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding-left: 10px;
+  margin-left: 10px;
+}
+
+/* Pseudo-element for vertical line separator */
+.mic-btn::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background-color: #ccc;
+}
+

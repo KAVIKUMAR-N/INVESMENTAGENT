@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Investment Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1 class="app-title">AI Investment Agent</h1>
+
+    <form method="POST" id="analysisForm" class="analysis-form">
+
+      <!-- Stock Autocomplete with Mic -->
+      <div class="form-group mic-group">
+  <label for="ticker" class="input-label">Search stock:</label>
+  <div class="mic-input-wrapper">
+    <input type="text" id="ticker" name="ticker" class="form-control" autocomplete="off" value="{{ selected_ticker }}">
+    <button type="button" onclick="startListening()" class="mic-btn" title="Speak stock name">🎙</button>
+  </div>
+  <ul id="suggestions" class="suggestions-list"></ul>
+</div>
+
+      <!-- Start Date -->
+      <div class="form-group">
+        <label for="start" class="input-label">Start Date:</label>
+        <input type="date" id="start" name="start" class="form-control"
+               {% if start_date %}value="{{ start_date }}"{% endif %}>
+      </div>
+
+      <!-- End Date -->
+      <div class="form-group">
+        <label for="end" class="input-label">End Date:</label>
+        <input type="date" id="end" name="end" class="form-control"
+               {% if end_date %}value="{{ end_date }}"{% endif %}>
+      </div>
+
+      <!-- Submit & Reset -->
+      <button type="submit" class="submit-btn">Analyze</button>
+      <button type="button" onclick="window.location.href='/'" class="submit-btn" style="margin-top: 0.5rem;">Reset</button>
+    </form>
+
+    <!-- Error Message -->
+    {% if error %}
+      <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    <!-- Recommendation -->
+    {% if recommendation %}
+    <div class="result result-{{ recommendation|lower }} result-card">
+      <h2 class="result-title">Investment Recommendation</h2>
+      <div class="result-content">
+        <div class="result-item">
+          <span class="result-label">Stock:</span>
+          <span class="result-value">{{ selected_ticker }}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Period:</span>
+          <span class="result-value">{{ start_date }} to {{ end_date }}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Recommendation:</span>
+          <span class="result-value {{ recommendation|lower }}">{{ recommendation }}</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Confidence:</span>
+          <span class="result-value">{{ confidence }}%</span>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- JS for Autocomplete -->
+  <script src="{{ url_for('static', filename='autocomplete.js') }}"></script>
+
+  <!-- Voice Recognition Script -->
+  <script>
+    function startListening() {
+      if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition not supported in your browser.");
+        return;
+      }
+
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.start();
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript.toUpperCase().replace(/\s/g, '');
+        const tickerInput = document.getElementById('ticker');
+        tickerInput.value = transcript;
+        tickerInput.dispatchEvent(new Event('input')); // Trigger autocomplete
+      };
+
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error:", event.error);
+      };
+
+      recognition.onend = function() {
+        console.log("Speech recognition ended.");
+      };
+    }
+  </script>
+</body>
+</html>
